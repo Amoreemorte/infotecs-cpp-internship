@@ -1,4 +1,5 @@
 #include <iostream>
+#include <chrono>
 
 enum class ImportanceLevel {
     Low = 0, 
@@ -10,27 +11,31 @@ class Message {
     private: 
     std::string text;
     ImportanceLevel level;
-    std::string time;
+    std::time_t time;
 
     public:
     Message(
         const std::string& text, 
-        const ImportanceLevel& level,
-        const std::string& time
+        const ImportanceLevel& level
     ) {
         this->text = text;
         this->level = level;
-        this->time = time; 
+        auto time = std::chrono::system_clock::now();
+        std::time_t time_c = std::chrono::system_clock::to_time_t(time);
+        this->time = time_c;
     };
 
     std::string     getText() const{
-        return text;
+        return this->text;
     };
     ImportanceLevel getLevel() const{
-        return level;
+        return this->level;
     };
-    std::string     getTime() const{
-        return time;
+    std::time_t     getTime() const{
+        return this->time;
+    };
+    std::string     getStringTime() const{
+        return std::ctime(&this->time);
     };
 
 };

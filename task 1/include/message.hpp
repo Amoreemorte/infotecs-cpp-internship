@@ -1,9 +1,8 @@
-#pragma once
-
 #include <iostream>
+#include <chrono>
 
 enum class ImportanceLevel {
-    Low, 
+    Low = 0, 
     Medium, 
     High
 };
@@ -12,17 +11,16 @@ class Message {
     private: 
     std::string text;
     ImportanceLevel level;
-    std::string time;
+    std::time_t time;
 
     public:
     Message(
         const std::string& text, 
-        const ImportanceLevel& level,
-        const std::string& time
+        const ImportanceLevel& level
     );
 
     std::string     getText() const;
     ImportanceLevel getLevel() const;
-    std::string     getTime() const;
-
+    std::time_t     getTime() const;
+    std::string     getStringTime() const;
 };

@@ -21,7 +21,6 @@ class Journal {
     void addMessage (const Message& new_message);
     void addMesage (
         const std::string& text,
-        const ImportanceLevel& level,
-        const std::string& time
+        const ImportanceLevel& level
     );
 };
