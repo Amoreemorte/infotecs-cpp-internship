@@ -26,6 +26,19 @@ class Journal {
     }
 
     void addMessage (const Message& new_message){
-        this->messages.push_back(new_message);
+        if(static_cast<int>(this->default_message_level) <= static_cast<int>(new_message.getLevel())){
+            this->messages.push_back(new_message);
+        }
+    }
+
+    void addMesage (
+        const std::string& text,
+        const ImportanceLevel& level,
+        const std::string& time
+    ) {
+        if(static_cast<int>(this->default_message_level) <= static_cast<int>(level)){
+            Message new_message = Message(text, level, time);
+            this->messages.push_back(new_message);
+        }
     }
 };

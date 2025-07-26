@@ -1,7 +1,7 @@
 #include <iostream>
 
 enum class ImportanceLevel {
-    Low, 
+    Low = 0, 
     Medium, 
     High
 };

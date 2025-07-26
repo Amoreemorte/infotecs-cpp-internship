@@ -19,4 +19,9 @@ class Journal {
     void setName(const std::string& new_journal_name);
 
     void addMessage (const Message& new_message);
+    void addMesage (
+        const std::string& text,
+        const ImportanceLevel& level,
+        const std::string& time
+    );
 };
