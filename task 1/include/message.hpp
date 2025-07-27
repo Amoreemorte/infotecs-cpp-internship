@@ -1,3 +1,5 @@
+#pragma once
+
 #include <iostream>
 #include <chrono>
 
@@ -7,20 +9,41 @@ enum class ImportanceLevel {
     High
 };
 
+enum class MessageError{
+    Ok, 
+    EmptyName, 
+    ForbiddenSymbols,
+    Exceedinglength
+};
+
 class Message {
     private: 
     std::string text;
     ImportanceLevel level;
     std::time_t time;
 
-    public:
     Message(
-        const std::string& text, 
-        const ImportanceLevel& level
-    );
+            const std::string& text, 
+            const ImportanceLevel& level
+        );
+
+    public:
+    static MessageResult createMessage(
+            const std::string& text, 
+            const ImportanceLevel& level
+        );
 
     std::string     getText() const;
     ImportanceLevel getLevel() const;
     std::time_t     getTime() const;
     std::string     getStringTime() const;
+
+    protected:
+    static MessageError validateText(const std::string& text);
+};
+
+class MessageResult{
+    public:
+    std::optional<Message> message;
+    MessageError error;
 };
