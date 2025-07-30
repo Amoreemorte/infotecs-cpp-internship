@@ -3,7 +3,9 @@
 #include <iostream>
 #include <vector>
 #include <string>
+#include <memory>
 #include <optional>
+#include <fstream>
 
 #include "./message.hpp"
 
@@ -11,15 +13,24 @@ enum class JournalError{
     Ok, 
     EmptyName, 
     ForbiddenSymbols,
-    Exceedinglength
+    Exceedinglength,
+    FileError
 }; 
 
+class Journal;
+
+struct JournalResult{
+    JournalError error;
+    std::unique_ptr<Journal> journal;
+};
 
 class Journal {
     private: 
     std::vector<Message> messages;
     std::string journal_name; 
     ImportanceLevel default_message_level;
+    std::ofstream journal_file;
+
     Journal(
         const std::string& journal_name,
         const ImportanceLevel default_message_level
@@ -34,18 +45,16 @@ class Journal {
     void setDefaultMessageLevel(const ImportanceLevel& new_importance_level);
     void setName(const std::string& new_journal_name);
 
-    void addMessage (const Message& new_message);
-    void addMesage (
+    MessageError addMessage (const Message& new_message);
+    MessageError addMesage (
         const std::string& text,
         const ImportanceLevel& level
     );
-
+    
+    Journal(Journal && moved);
+    ~Journal();
+    Journal(const Journal&) = delete;            
+    Journal& operator=(const Journal&) = delete;
     protected:
     static JournalError validateName(const std::string& name);
-};
-
-class JournalResult{
-    public:
-    JournalError error;
-    std::optional<Journal> journal;
 };

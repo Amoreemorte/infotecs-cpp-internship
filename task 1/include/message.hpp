@@ -2,6 +2,7 @@
 
 #include <iostream>
 #include <chrono>
+#include <memory>
 
 enum class ImportanceLevel {
     Low = 0, 
@@ -14,6 +15,13 @@ enum class MessageError{
     EmptyName, 
     ForbiddenSymbols,
     Exceedinglength
+};
+
+class Message;
+
+struct MessageResult{
+    std::unique_ptr<Message> message;
+    MessageError error;
 };
 
 class Message {
@@ -40,10 +48,4 @@ class Message {
 
     protected:
     static MessageError validateText(const std::string& text);
-};
-
-class MessageResult{
-    public:
-    std::optional<Message> message;
-    MessageError error;
 };
