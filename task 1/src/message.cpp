@@ -49,7 +49,7 @@ std::string     Message::getStringTime() const{
 MessageError Message::validateText(const std::string& text){
     //Check text on emptiness
     if (text.empty()){
-        return MessageError::EmptyName;
+        return MessageError::EmptyText;
     }
     
     //Check text on forbidden symbols

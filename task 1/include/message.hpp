@@ -12,7 +12,7 @@ enum class ImportanceLevel {
 
 enum class MessageError{
     Ok, 
-    EmptyName, 
+    EmptyText, 
     ForbiddenSymbols,
     Exceedinglength
 };
