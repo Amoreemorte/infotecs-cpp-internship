@@ -53,3 +53,7 @@ runTestGroups(test_groups);
 #include test.hpp
 ```
 test.cpp in your build command/makefile.
+
+# Dependencies
+
+C++17 or newer
