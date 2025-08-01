@@ -41,14 +41,14 @@ Default field separator is a **","**
 You can change them in a ./include/constsnts.hpp
 
 # Installation 
-```C++
-//in your file
-#include "journal.hpp"
-```
-Files:
-    ../src/message.cpp 
-    ../src/journal.cpp 
-in your build command/makefile.
+
+mkdir build
+cd build
+
+cmake .. -DBUILD_SHARED_LIBS=OFF  # Static Lib
+cmake .. -DBUILD_SHARED_LIBS=ON   # Dynamic Lib
+
+cmake --build 
 
 # Dependencies
 

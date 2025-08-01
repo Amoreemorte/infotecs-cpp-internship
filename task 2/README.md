@@ -26,15 +26,14 @@ int main(){
 The source code of starting is located in ./test/test_main.cpp
 
 # Installation 
-```C++
-//in your file
-#include "journal_app.hpp"
-```
-Files:
-    ../../task 1/src/message.cpp 
-    ../../task 1/src/journal.cpp 
-    ../src/journal_app.cpp 
-in your build command/makefile.
+
+mkdir build
+cd build
+
+cmake .. -DBUILD_SHARED_LIBS=OFF  # Static Lib
+cmake .. -DBUILD_SHARED_LIBS=ON   # Dynamic Lib
+
+cmake --build 
 
 # Dependencies
 

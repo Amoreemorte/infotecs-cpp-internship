@@ -1,0 +1,93 @@
+cmake_minimum_required(VERSION 3.10)
+project(Journal CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+option(BUILD_SHARED_LIBS "Build as shared library" OFF)
+
+set(SOURCES
+    ./src/message.cpp 
+    ./src/journal.cpp 
+)
+
+file(GLOB HEADERS 
+    ./include/*.hpp
+)
+
+add_library(Journal ${SOURCES} ${HEADERS})
+
+add_executable(test_main ./test/test_main.cpp)
+
+target_link_libraries(test_main PRIVATE Journal)
+
+if(WIN32 AND BUILD_SHARED_LIBS)
+    target_compile_definitions(Journal PRIVATE JOURNAL_EXPORTS)
+endif()
+
+if(UNIX AND BUILD_SHARED_LIBS)
+    target_compile_options(Journal PRIVATE -fPIC)
+endif()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+set(CMAKE_CXX_STANDARD 17)
+
+option(BUILD_SHARED_LIBS "Build as shared library" OFF)
+
+set (CMAKE_MAKE_PROGRAM  Unix Makefiles)
+
+
+set(HEADERS
+    ../include/journal_app.hpp
+    ../include/constants.hpp
+    ../include/console_reader.hpp
+    ${TASK1_DIR}/include/message.hpp
+    ${TASK1_DIR}/include/journal.hpp
+    ${TASK1_DIR}/include/constants.hpp
+)
+
+add_library(JournalAppLib ${SOURCES})
+
+target_include_directories(JournalAppLib PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<BUILD_INTERFACE:${TASK1_DIR}/include>
+    $<INSTALL_INTERFACE:include>
+)
+target_link_libraries(JournalAppLib PRIVATE Threads::Threads)
+
+if(BUILD_SHARED_LIBS)
+    if(WIN32)
+        target_compile_definitions(JournalAppLib PRIVATE JOURNAL_APP_EXPORTS)
+        set_target_properties(JournalAppLib PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS OFF)
+    else()
+        target_compile_options(JournalAppLib PRIVATE -fPIC)
+        set_target_properties(JournalAppLib PROPERTIES CXX_VISIBILITY_PRESET "hidden")
+    endif()
+endif()
+
+find_package(Threads REQUIRED)
+target_link_libraries(JournalAppLib PUBLIC Threads::Threads)
+
+install(TARGETS JournalAppLib
+    ARCHIVE DESTINATION lib
+    LIBRARY DESTINATION lib
+    RUNTIME DESTINATION bin
+    INCLUDES DESTINATION include
+)
