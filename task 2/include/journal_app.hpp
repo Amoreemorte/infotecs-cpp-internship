@@ -21,14 +21,22 @@ class JournalApp{
     private:
     JournalResult journal;
     ConsoleReader reader;
+    std::mutex mu, read_mutex;
 
     JournalApp(JournalResult& journal_result);
 
     public:
+    
     static JournalAppResult create(std::string journal_name, ImportanceLevel level);
 
-    MessageResult ReadMessage(std::istream &in = std::cin) const;
-
+    void start(std::istream &in = std::cin);
+    
     protected:
-    std::string Read(std::istream &in = std::cin) const;
+    MessageResult   ReadMessage(std::istream &in = std::cin);
+    std::string     ReadFromCosole(std::istream &in = std::cin) const;
+
+    MessageError    WriteMessage(const Message& new_message);
+    void            WriteMessageToJournal(const Message& new_message);
+    
+    ImportanceLevel numToImportanceLevel(int num) const;
 };
