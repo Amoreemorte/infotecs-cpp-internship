@@ -54,8 +54,6 @@ void Journal::setName(const std::string& new_journal_name){
 
 MessageError Journal::addMessage (const Message& new_message){
     if(static_cast<int>(this->default_message_level) <= static_cast<int>(new_message.getLevel())){
-        this->messages.push_back(new_message);
-        this->messages.push_back(new_message);
         journal_file<<new_message.getText()<<FIELD_SEPARATOR
                     <<static_cast<int>(new_message.getLevel())<<FIELD_SEPARATOR
                     <<new_message.getStringTime()<<FIELD_SEPARATOR<<std::endl;
@@ -79,6 +77,14 @@ MessageError Journal::addMesage (
     } 
     return MessageError::Ok;
 }
+
+ImportanceLevel Journal::getLevel() const{
+    return this->default_message_level;
+};
+
+std::string Journal::getJournalName() const{
+    return this->journal_name;
+};
 
 Journal::~Journal(){
     journal_file.close();

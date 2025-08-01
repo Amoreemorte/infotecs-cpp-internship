@@ -26,7 +26,6 @@ struct JournalResult{
 
 class Journal {
     private: 
-    std::vector<Message> messages;
     std::string journal_name; 
     ImportanceLevel default_message_level;
     std::ofstream journal_file;
@@ -50,6 +49,9 @@ class Journal {
         const std::string& text,
         const ImportanceLevel& level
     );
+    
+    ImportanceLevel getLevel() const;
+    std::string getJournalName() const;
     
     Journal(Journal && moved);
     ~Journal();
