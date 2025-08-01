@@ -1,6 +1,7 @@
 #include <iostream>
 #include <chrono>
 #include <memory>
+#include <cstring>
 
 #include "../include/constants.hpp"
 #include "../include/message.hpp"
@@ -43,7 +44,9 @@ std::time_t     Message::getTime() const{
     return this->time;
 };
 std::string     Message::getStringTime() const{
-    return std::ctime(&this->time);
+    std::string string_time = std::ctime(&this->time);
+    string_time.pop_back(); //to avoid \n in the end
+    return string_time;
 };
 
 MessageError Message::validateText(const std::string& text){
